@@ -5,6 +5,7 @@ info.onScore(1000, function () {
     music.play(music.melodyPlayable(music.beamUp), music.PlaybackMode.InBackground)
     game.setGameOverEffect(true, effects.confetti)
     game.gameOver(true)
+    game.setGameOverScoringType(game.ScoringType.HighScore)
 })
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (lookTo == 0) {
@@ -47,6 +48,10 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     200,
     true
     )
+})
+info.onLifeZero(function () {
+    game.gameOver(false)
+    game.setGameOverScoringType(game.ScoringType.HighScore)
 })
 function spawnEnemy () {
     enemyX = [-24, 184]
@@ -95,7 +100,6 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
         music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.InBackground)
         sprites.destroy(miHeroe, effects.disintegrate, 500)
         sprites.destroyAllSpritesOfKind(SpriteKind.Enemy, effects.smiles, 1000)
-        pause(2000)
         playerOnScreen = false
     }
 })
